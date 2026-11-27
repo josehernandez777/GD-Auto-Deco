@@ -10,25 +10,41 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Download repository
+      - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Prepare project
-        run: cp -a auto-deco/. .
+      - name: Extract Auto Deco ZIP
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y unzip
+          unzip -q auto-deco-0.1.0.zip -d extracted
+          cp -a extracted/auto-deco/src .
+          cp -a extracted/auto-deco/tests .
+          cp extracted/auto-deco/CMakeLists.txt .
+          cp extracted/auto-deco/mod.json .
 
       - name: Test decoration engine
-        run: g++ -std=c++20 -Wall -Wextra -Werror src/core/*.cpp tests/test_core.cpp -o t && ./t
+        run: |
+          g++ -std=c++20 -Wall -Wextra -Werror src/core/*.cpp tests/test_core.cpp -o t
+          ./t
 
   android64:
     needs: test
     runs-on: ubuntu-latest
 
     steps:
-      - name: Download repository
+      - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Prepare project
-        run: cp -a auto-deco/. .
+      - name: Extract Auto Deco ZIP
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y unzip
+          unzip -q auto-deco-0.1.0.zip -d extracted
+          cp -a extracted/auto-deco/src .
+          cp -a extracted/auto-deco/tests .
+          cp extracted/auto-deco/CMakeLists.txt .
+          cp extracted/auto-deco/mod.json .
 
       - name: Build Android64
         id: build
