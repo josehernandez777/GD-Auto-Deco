@@ -1,5 +1,5 @@
 
-name: Build Auto Deco
+name: Build Auto Deco 0.3.0
 
 on:
   push:
@@ -10,22 +10,20 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout repository
+      - name: Descargar repositorio
         uses: actions/checkout@v4
 
-      - name: Extract Auto Deco ZIP
+      - name: Descomprimir Auto Deco 0.3.0
         run: |
-          sudo apt-get update
-          sudo apt-get install -y unzip
-          unzip -q auto-deco-0.1.0.zip -d extracted
+          unzip -q auto-deco-0.3.0.zip -d extracted
           cp -a extracted/auto-deco/src .
           cp -a extracted/auto-deco/tests .
           cp extracted/auto-deco/CMakeLists.txt .
           cp extracted/auto-deco/mod.json .
 
-      - name: Test decoration engine
+      - name: Probar motor de decoración
         run: |
-          g++ -std=c++20 -Wall -Wextra -Werror src/core/*.cpp tests/test_core.cpp -o t
+          g++ -std=c++23 -Wall -Wextra -Werror src/core/*.cpp tests/test_core.cpp -o t
           ./t
 
   android64:
@@ -33,27 +31,24 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout repository
+      - name: Descargar repositorio
         uses: actions/checkout@v4
 
-      - name: Extract Auto Deco ZIP
+      - name: Descomprimir Auto Deco 0.3.0
         run: |
-          sudo apt-get update
-          sudo apt-get install -y unzip
-          unzip -q auto-deco-0.1.0.zip -d extracted
+          unzip -q auto-deco-0.3.0.zip -d extracted
           cp -a extracted/auto-deco/src .
-          cp -a extracted/auto-deco/tests .
           cp extracted/auto-deco/CMakeLists.txt .
           cp extracted/auto-deco/mod.json .
 
-      - name: Build Android64
+      - name: Compilar para Android
         id: build
         uses: geode-sdk/build-geode-mod@main
         with:
           target: Android64
 
-      - name: Upload Geode mod
+      - name: Descargar archivo GEODE
         uses: actions/upload-artifact@v4
         with:
-          name: auto-deco-android64
+          name: Auto-Deco-0.3.0-Android64
           path: ${{ steps.build.outputs.build-output }}
