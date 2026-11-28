@@ -1,5 +1,5 @@
 
-name: Build Auto Deco 0.8.0
+name: Build Auto Deco 0.8.0 UI Redesign
 
 on:
   push:
@@ -11,15 +11,15 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Extraer Auto Deco 0.8.0
+      - name: Extraer código fuente
         run: |
-          unzip -q Auto-Deco-0.8.0-source.zip -d extracted
+          unzip -q Auto-Deco-0.8.0-Visual-Theme-Update.zip -d extracted
           cp -a extracted/auto-deco/src .
           cp -a extracted/auto-deco/tests .
           cp extracted/auto-deco/CMakeLists.txt .
           cp extracted/auto-deco/mod.json .
 
-      - name: Ejecutar pruebas del motor
+      - name: Ejecutar tests
         run: |
           g++ -std=c++20 -Wall -Wextra -Werror src/core/*.cpp tests/test_core.cpp -o test_auto_deco
           ./test_auto_deco
@@ -30,20 +30,22 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Extraer Auto Deco 0.8.0
+      - name: Extraer código fuente y recursos
         run: |
-          unzip -q Auto-Deco-0.8.0-source.zip -d extracted
+          unzip -q Auto-Deco-0.8.0-Visual-Theme-Update.zip -d extracted
           cp -a extracted/auto-deco/src .
           cp extracted/auto-deco/CMakeLists.txt .
           cp extracted/auto-deco/mod.json .
+          mkdir -p resources
+          cp -a extracted/auto-deco/resources/. resources/
 
-      - name: Compilar para Android64
+      - name: Compilar Android64
         id: build
         uses: geode-sdk/build-geode-mod@main
         with:
           target: Android64
 
-      - name: Subir compilación
+      - name: Subir mod compilado
         uses: actions/upload-artifact@v4
         with:
           name: Auto-Deco-0.8.0-Android64
